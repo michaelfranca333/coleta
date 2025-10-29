@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaga de Emprego Online - Trabalhe de Casa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Página 1 - Landing Page de Impacto -->
+    <div id="page1" class="page active">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-home icon-home"></i>
+                <h1>Vaga de Emprego Online<br>Trabalhe de Casa</h1>
+            </div>
+            
+            <div class="hero-section">
+                <div class="money-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h2>Ganhe de R$300 a R$500 por dia,<br>de forma simples e sem burocracia</h2>
+                
+                <div class="urgency-box">
+                    <i class="fas fa-clock"></i>
+                    <p>Comece hoje mesmo. Vagas limitadas e inscrições abertas por pouco tempo.</p>
+                </div>
+                
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% Online</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Sem Experiência</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Comece Hoje</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="nextPage()">
+                <i class="fas fa-user-plus"></i>
+                Quero Me Inscrever
+            </button>
+            
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i>
+                <span>Processo 100% seguro e gratuito</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página 2 - Cadastro Rápido -->
+    <div id="page2" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 40%"></div>
+            </div>
+            
+            <div class="header">
+                <i class="fas fa-user-edit"></i>
+                <h1>Preencha Seus Dados</h1>
+                <p>Precisamos de algumas informações para continuar seu processo</p>
+            </div>
+            
+            <form id="cadastroForm" class="form">
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="telefone">Telefone/WhatsApp</label>
+                    <input type="tel" id="telefone" name="telefone" required placeholder="(11) 99999-9999">
+                    <i class="fas fa-phone input-icon"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade" required placeholder="Sua cidade">
+                    <i class="fas fa-map-marker-alt input-icon"></i>
+                </div>
+            </form>
+            
+            <button class="btn-primary" onclick="validateAndNext()">
+                Continuar
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="security-note">
+                <i class="fas fa-lock"></i>
+                <span>Seus dados estão protegidos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página 3 - Perguntas de Compatibilidade -->
+    <div id="page3" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 70%"></div>
+            </div>
+            
+            <div class="header">
+                <i class="fas fa-clipboard-check"></i>
+                <h1>Última Etapa de Verificação</h1>
+                <p>Apenas algumas perguntas rápidas para confirmar seu perfil</p>
+            </div>
+            
+            <div class="questions">
+                <div class="question-item">
+                    <h3>Você tem celular ou computador com internet?</h3>
+                    <div class="button-group">
+                        <button class="btn-option" data-answer="sim" onclick="selectAnswer(this, 'q1')">
+                            <i class="fas fa-check"></i>
+                            Sim
+                        </button>
+                        <button class="btn-option" data-answer="nao" onclick="selectAnswer(this, 'q1')">
+                            <i class="fas fa-times"></i>
+                            Não
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <h3>Está disponível para começar ainda hoje?</h3>
+                    <div class="button-group">
+                        <button class="btn-option" data-answer="sim" onclick="selectAnswer(this, 'q2')">
+                            <i class="fas fa-check"></i>
+                            Sim
+                        </button>
+                        <button class="btn-option" data-answer="nao" onclick="selectAnswer(this, 'q2')">
+                            <i class="fas fa-times"></i>
+                            Não
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="feedback" class="feedback-box" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <p>✅ Ótimo, você está dentro do perfil que buscamos! Falta apenas confirmar seu cadastro.</p>
+            </div>
+            
+            <button id="btnAvancar" class="btn-primary" onclick="nextPage()" style="display: none;">
+                Avançar
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Página 4 - Validação da Inscrição -->
+    <div id="page4" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 90%"></div>
+            </div>
+            
+            <div class="header">
+                <i class="fas fa-shield-check"></i>
+                <h1>Confirme Seu Cadastro</h1>
+                <p>Para ativar sua vaga e liberar seu acesso ao trabalho online, precisamos concluir a validação da sua inscrição. Esse é um procedimento padrão de segurança.</p>
+            </div>
+            
+            <form id="validacaoForm" class="form">
+                <div class="upload-section">
+                    <div class="upload-item">
+                        <label for="documento1">Documento de Identidade (RG ou CNH)</label>
+                        <div class="upload-box">
+                            <input type="file" id="documento1" name="documento1" accept="image/*,.pdf" required>
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Clique para enviar ou arraste aqui</p>
+                                <small>JPG, PNG ou PDF</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-item">
+                        <label for="documento2">Comprovante de Residência</label>
+                        <div class="upload-box">
+                            <input type="file" id="documento2" name="documento2" accept="image/*,.pdf" required>
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Clique para enviar ou arraste aqui</p>
+                                <small>JPG, PNG ou PDF</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="security-info">
+                <i class="fas fa-lock"></i>
+                <p>Seus dados são mantidos em segurança e usados somente para validação interna.</p>
+            </div>
+            
+            <button class="btn-primary" onclick="finalizarCadastro()">
+                <i class="fas fa-check"></i>
+                Finalizar Cadastro
+            </button>
+        </div>
+    </div>
+
+    <!-- Página 5 - Confirmação Final -->
+    <div id="page5" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 100%"></div>
+            </div>
+            
+            <div class="success-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>Cadastro Concluído com Sucesso!</h1>
+            </div>
+            
+            <div class="success-content">
+                <div class="celebration">🎉</div>
+                <p>Parabéns! Sua vaga está confirmada. Nossa equipe entrará em contato com os próximos passos para que você comece a trabalhar de casa e alcançar ganhos de R$300 a R$500 por dia.</p>
+                
+                <div class="next-steps">
+                    <div class="step-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Aguarde nosso contato em até 24h</span>
+                    </div>
+                    <div class="step-item">
+                        <i class="fas fa-laptop"></i>
+                        <span>Receba as instruções de trabalho</span>
+                    </div>
+                    <div class="step-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Comece a ganhar ainda hoje</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="voltarInicio()">
+                <i class="fas fa-home"></i>
+                Voltar ao Início
+            </button>
+            
+            <div class="final-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Mantenha seu telefone próximo para não perder nossa ligação!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

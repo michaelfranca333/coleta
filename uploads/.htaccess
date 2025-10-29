@@ -1,0 +1,8 @@
+# Proteção básica da pasta de uploads
+Options -Indexes
+
+# Permitir arquivos seguros
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

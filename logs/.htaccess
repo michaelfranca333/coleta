@@ -1,0 +1,9 @@
+# Proteção total da pasta de logs
+Options -Indexes
+Options -ExecCGI
+
+# Bloquear todo acesso externo
+<Files "*">
+    Order Deny,Allow
+    Deny from all
+</Files>
